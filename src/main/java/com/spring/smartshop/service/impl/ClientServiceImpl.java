@@ -12,6 +12,7 @@ import com.spring.smartshop.mapper.ClientMapper;
 import com.spring.smartshop.repository.ClientRepository;
 import com.spring.smartshop.repository.UserRepository;
 import com.spring.smartshop.service.interfaces.IClientService;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +28,7 @@ public class ClientServiceImpl implements IClientService {
     private final ClientMapper clientMapper;
 
     @Override
+    @Transactional
     public ClientResponseDTO createClient(ClientRequestDTO request) {
 
         // Validation: email unique
@@ -83,13 +85,14 @@ public class ClientServiceImpl implements IClientService {
     @Override
     public ClientResponseDTO getClientById(Long id) {
         Client client = clientRepository.findById(id)
+                .filter(Client::getActive)
                 .orElseThrow(() -> new ResourceNotFoundException("Client non trouvé avec ID: " + id));
         return clientMapper.toResponse(client);
     }
 
     @Override
     public List<ClientResponseDTO> getAllClients() {
-        return clientRepository.findAll()
+        return clientRepository.findByActiveTrue()
                 .stream()
                 .map(clientMapper::toResponse)
                 .collect(Collectors.toList());

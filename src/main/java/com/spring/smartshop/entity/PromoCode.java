@@ -12,6 +12,9 @@ import java.time.LocalDateTime;
 public class PromoCode extends BaseEntity {
 
     @Column(nullable = false, unique = true)
+    private String name;
+
+    @Column(nullable = false, unique = true)
     private String code;
 
     private double discountPercentage;

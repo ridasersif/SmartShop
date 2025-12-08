@@ -15,9 +15,9 @@ import com.spring.smartshop.service.interfaces.IClientService;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.stream.Collectors;
+
 
 @RequiredArgsConstructor
 @Service
@@ -49,7 +49,6 @@ public class ClientServiceImpl implements IClientService {
         Client client = clientMapper.toClient(request, user);
         client.setTier(CustomerTier.BASIC); // Tier par défaut
         clientRepository.save(client);
-
         return clientMapper.toResponse(client);
     }
 
@@ -131,6 +130,6 @@ public class ClientServiceImpl implements IClientService {
                     "Impossible de supprimer définitivement ce client. Veuillez réessayer."
             );
         }
-
     }
+
 }

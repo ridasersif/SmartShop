@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 
+import java.time.LocalDateTime;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,4 +19,9 @@ public class ClientResponseDTO {
     private CustomerTier tier;
     private String username;
     private UserRole role;
+    private int totalOrders;
+    private double totalSpent;
+    private LocalDateTime firstOrderDate;
+    private LocalDateTime lastOrderDate;
+
 }

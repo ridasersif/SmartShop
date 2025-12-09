@@ -1,5 +1,6 @@
 package com.spring.smartshop.entity;
 
+import com.spring.smartshop.config.AppConts;
 import com.spring.smartshop.enums.OrderStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -20,6 +21,9 @@ public class Order extends BaseEntity {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems;
 
+    @Column(nullable = false, unique = true)
+    private String orderNumber;
+
     private LocalDateTime orderDate;
 
     private double subTotal;
@@ -36,6 +40,8 @@ public class Order extends BaseEntity {
 
     private double remainingAmount;
 
+
+
     public void calculateTotals() {
         subTotal = 0;
         discountAmount = 0;
@@ -48,13 +54,13 @@ public class Order extends BaseEntity {
             }
         }
 
-        if (promoCode != null) {
+        /*if (promoCode == null) {
 
-            discountAmount = subTotal * 0.05;
-        }
+            discountAmount = subTotal * AppConts.DEFAULT_PROMOCODE;
+        }*/
 
         totalAmount = subTotal - discountAmount;
-        taxAmount = totalAmount * 0.20; // TVA 20%
+        taxAmount = totalAmount * AppConts.TVA;
         totalAmount += taxAmount;
     }
 }

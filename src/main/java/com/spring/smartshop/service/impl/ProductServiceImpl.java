@@ -25,7 +25,7 @@ public class ProductServiceImpl implements IProductService {
     @Override
     @Transactional
     public ProductResponseDTO createProduct(ProductRequestDTO dto) {
-        // Validation: nom unique
+
         if (productRepository.existsByName(dto.getName())) {
             throw new IllegalArgumentException("Ce produit existe déjà !");
         }

@@ -1,3 +1,7 @@
 package com.spring.smartshop.enums;
 
-public enum PaymentStatus { EN_ATTENTE, ENCAISSE, REJETE }
+public enum PaymentStatus {
+    PENDING,
+    CLEARED,
+    REJECTED
+}

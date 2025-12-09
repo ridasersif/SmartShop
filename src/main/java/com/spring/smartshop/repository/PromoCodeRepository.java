@@ -8,4 +8,5 @@ import java.util.Optional;
 public interface PromoCodeRepository extends JpaRepository<PromoCode,Long> {
     Optional<PromoCode> findPromoCodeByCode(String code);
     Optional<PromoCode> findByCode(String code);
+    boolean existsByName(String name);
 }

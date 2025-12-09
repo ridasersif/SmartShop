@@ -25,8 +25,12 @@ public class PromoCodeServiceImpl implements IPromoCodeService {
     @Override
     @Transactional
     public PromoCodeResponseDTO createPromoCode(PromoCodeRequestDTO dto) {
-        PromoCode promoCode = promoCodeMapper.toEntity(dto);
 
+        if(promoCodeRepository.existsByName(dto.getName())){
+            throw new IllegalArgumentException("Ce promo code "+dto.getName()+" existe déjà !");
+        }
+
+        PromoCode promoCode = promoCodeMapper.toEntity(dto);
 
         promoCode.setCode(generatePromoCode());
 

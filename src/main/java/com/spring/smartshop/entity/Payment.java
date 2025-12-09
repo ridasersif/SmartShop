@@ -22,10 +22,9 @@ public class Payment extends BaseEntity {
     private Order order;
 
     @Column(name = "payment_number")
-    private Integer paymentNumber; // 1,2,3...
+    private String paymentNumber;
 
-    @Column(name = "amount", precision = 19, scale = 2)
-    private BigDecimal amount = BigDecimal.ZERO;
+    private Double  amount ;
 
     @Enumerated(EnumType.STRING)
     @Column(length = 20)
@@ -39,8 +38,8 @@ public class Payment extends BaseEntity {
     private LocalDateTime paymentDate;
 
     @Column(name = "encashment_date")
-    private LocalDateTime encashmentDate; // date when actual cash/booked
+    private LocalDateTime encashmentDate;
 
-    private String reference; // receipt number, cheque number, transfer reference
+    private String reference;
     private String bank;
 }
